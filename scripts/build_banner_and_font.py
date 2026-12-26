@@ -65,9 +65,14 @@ GLYPHS = {
 }
 
 
+# Playful Sanrio-sticker bounce & tilt pattern per letter: (dy, rotation_deg)
+BOUNCES = [(-3.5, -5.5), (2.5, 4.0), (-2.0, -3.0), (3.0, 5.5), (-3.0, -2.0), (2.0, -4.5), (-1.5, 3.5)]
+
+
 def render_word(text: str, y: float, canvas_w: float, scale: float = 1.0,
                 tracking: float = 10.0, animate_start: float | None = None,
-                step_s: float = 0.09, color_offset: int = 0, uid: str = "w") -> tuple[str, float]:
+                step_s: float = 0.09, color_offset: int = 0, uid: str = "w",
+                playful: bool = True) -> tuple[str, float]:
     total_w = sum((GLYPHS.get(ch.upper(), GLYPHS[" "])[0] + tracking) * scale for ch in text) - tracking * scale
     x = (canvas_w - total_w) / 2
     backs, outlines, fills, shadows, shines = [], [], [], [], []
@@ -82,7 +87,8 @@ def render_word(text: str, y: float, canvas_w: float, scale: float = 1.0,
         if ch != " " and d:
             fill, shadow, shine = PALETTE[c_idx % len(PALETTE)]
             clip_id = f"fc-{uid}-{i}"
-            tx, ty = x, y
+            dy, rot = BOUNCES[(i + color_offset) % len(BOUNCES)] if playful else (0.0, 0.0)
+            tx, ty = x, y + dy
             cx_g, cy_g = gw / 2, 30
 
             # Bottom opaque cel-shadow clipped strictly to the lower band of the letter!
@@ -103,7 +109,7 @@ def render_word(text: str, y: float, canvas_w: float, scale: float = 1.0,
                 )
                 defs.append(f'<style>{anim_style}</style>')
                 backs.append(
-                    f'<g transform="translate({tx:.1f} {ty:.1f}) scale({scale:.3f})">'
+                    f'<g transform="translate({tx:.1f} {ty:.1f}) rotate({rot:.1f} {cx_g * scale:.1f} {cy_g * scale:.1f}) scale({scale:.3f})">'
                     f'<g class="ltr-{uid}-{i}">'
                     f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>'
                     f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -113,8 +119,8 @@ def render_word(text: str, y: float, canvas_w: float, scale: float = 1.0,
                     f'</g></g>'
                 )
             else:
-                tr = f'transform="translate({tx:.1f} {ty:.1f}) scale({scale:.3f})"'
-                backs.append(f'<path {tr} d="{d}" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>')
+                tr = f'transform="translate({tx:.1f} {ty:.1f}) rotate({rot:.1f} {cx_g * scale:.1f} {cy_g * scale:.1f}) scale({scale:.3f})"'
+                backs.append(f'<path {tr} d="{d}" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>')
                 outlines.append(f'<path {tr} d="{d}" fill="none" stroke="{INK}" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round"/>')
                 fills.append(f'<path {tr} d="{d}" fill="none" stroke="{fill}" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>')
                 shadows.append(f'<g {tr}><path d="{d}" fill="none" stroke="{shadow}" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#{clip_id})"/></g>')
