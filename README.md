@@ -65,6 +65,7 @@ The reproducible Python generator script is in [`scripts/build_mascots.py`](scri
 ```bash
 python3 scripts/build_mascots.py
 python3 scripts/build_banner_and_font.py
+python3 scripts/audit_svgs.py
 ```
 
 ---

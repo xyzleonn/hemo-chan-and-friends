@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><g fill="#ffffff" stroke="#ffffff" stroke-width="22.0" stroke-linecap="round" stroke-linejoin="round"><circle cx="78" cy="86" r="16"/><circle cx="162" cy="86" r="16"/><ellipse cx="60" cy="154" rx="14.5" ry="9" transform="rotate(46 60 154)"/><ellipse cx="180" cy="154" rx="14.5" ry="9" transform="rotate(-46 180 154)"/><ellipse cx="96" cy="188" rx="12" ry="8.5"/><ellipse cx="144" cy="188" rx="12" ry="8.5"/><ellipse cx="120" cy="136" rx="64" ry="52"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><g fill="#ffffff" stroke="#ffffff" stroke-width="22.0" stroke-linecap="round" stroke-linejoin="round"><circle cx="78" cy="86" r="16"/><circle cx="162" cy="86" r="16"/><ellipse cx="60" cy="154" rx="14.5" ry="9.0" transform="rotate(46 60 154)"/><ellipse cx="180" cy="154" rx="14.5" ry="9.0" transform="rotate(-46 180 154)"/><ellipse cx="96" cy="188" rx="12" ry="8.5"/><ellipse cx="144" cy="188" rx="12" ry="8.5"/><ellipse cx="120" cy="136" rx="64" ry="52"/></g>
       <g fill="#b9a8de" stroke="#4a1f1c" stroke-width="6.0"><circle cx="78" cy="86" r="16"/><circle cx="162" cy="86" r="16"/></g>
-      <ellipse cx="60" cy="154" rx="14.5" ry="9" transform="rotate(46 60 154)" fill="#b9a8de" stroke="#4a1f1c" stroke-width="6.0"/><ellipse cx="180" cy="154" rx="14.5" ry="9" transform="rotate(-46 180 154)" fill="#b9a8de" stroke="#4a1f1c" stroke-width="6.0"/>
+      <ellipse cx="60" cy="154" rx="14.5" ry="9.0" transform="rotate(46 60 154)" fill="#b9a8de" stroke="#4a1f1c" stroke-width="6.0"/><ellipse cx="180" cy="154" rx="14.5" ry="9.0" transform="rotate(-46 180 154)" fill="#b9a8de" stroke="#4a1f1c" stroke-width="6.0"/>
       <ellipse cx="96" cy="188" rx="12" ry="8.5" fill="#9a87c7" stroke="#4a1f1c" stroke-width="6.0"/><ellipse cx="144" cy="188" rx="12" ry="8.5" fill="#9a87c7" stroke="#4a1f1c" stroke-width="6.0"/>
       
       <defs><clipPath id="clip-s-makro"><ellipse cx="120" cy="136" rx="64" ry="52"/></clipPath></defs>
@@ -12,24 +12,25 @@
       </g>
       <g fill="none" stroke="#4a1f1c" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="120" cy="136" rx="64" ry="52"/></g>
     
+      <!-- Slightly fuller neck bow at exact SW=6.0 -->
       <g transform="translate(120, 166)">
-        <path d="M0 0 C-10 -8, -18 -4, -15 3 C-12 9, -4 5, 0 2 Z" fill="#fff4d6" stroke="#4a1f1c" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M0 0 C10 -8, 18 -4, 15 3 C12 9, 4 5, 0 2 Z" fill="#fff4d6" stroke="#4a1f1c" stroke-width="5" stroke-linejoin="round"/>
-        <circle cx="0" cy="1" r="4.8" fill="#ffb3c6" stroke="#4a1f1c" stroke-width="4.2"/>
+        <path d="M0 0 C-13 -11, -24 -6, -20 4 C-16 12, -5 7, 0 2 Z" fill="#fff4d6" stroke="#4a1f1c" stroke-width="6.0" stroke-linejoin="round"/>
+        <path d="M0 0 C13 -11, 24 -6, 20 4 C16 12, 5 7, 0 2 Z" fill="#fff4d6" stroke="#4a1f1c" stroke-width="6.0" stroke-linejoin="round"/>
+        <circle cx="0" cy="1" r="6.8" fill="#ffb3c6" stroke="#4a1f1c" stroke-width="6.0"/>
       </g>
       
-      <ellipse cx="92" cy="142" rx="10.5" ry="6" fill="#ffadbc"/>
-      <ellipse cx="148" cy="142" rx="10.5" ry="6" fill="#ffadbc"/>
+      <ellipse cx="92" cy="140" rx="10.5" ry="6" fill="#ffadbc"/>
+      <ellipse cx="148" cy="140" rx="10.5" ry="6" fill="#ffadbc"/>
       <g stroke="#fff8f8" stroke-width="2.2" stroke-linecap="round">
-        <line x1="87.5" y1="144.2" x2="90" y2="139.6"/>
-        <line x1="92" y1="144.2" x2="94.5" y2="139.6"/>
-        <line x1="96.5" y1="144.2" x2="99" y2="139.6"/>
-        <line x1="143.5" y1="144.2" x2="146" y2="139.6"/>
-        <line x1="148" y1="144.2" x2="150.5" y2="139.6"/>
-        <line x1="152.5" y1="144.2" x2="155" y2="139.6"/>
+        <line x1="87.5" y1="142.2" x2="90" y2="137.6"/>
+        <line x1="92" y1="142.2" x2="94.5" y2="137.6"/>
+        <line x1="96.5" y1="142.2" x2="99" y2="137.6"/>
+        <line x1="143.5" y1="142.2" x2="146" y2="137.6"/>
+        <line x1="148" y1="142.2" x2="150.5" y2="137.6"/>
+        <line x1="152.5" y1="142.2" x2="155" y2="137.6"/>
       </g>
-      <circle cx="103" cy="130" r="5.6" fill="#4a1f1c"/>
-      <circle cx="137" cy="130" r="5.6" fill="#4a1f1c"/>
-      <path d="M112.5 139 Q120 145.5 127.5 139" fill="none" stroke="#4a1f1c" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="103" cy="128" r="5.6" fill="#4a1f1c"/>
+      <circle cx="137" cy="128" r="5.6" fill="#4a1f1c"/>
+      <path d="M112.5 137 Q120 143.5 127.5 137" fill="none" stroke="#4a1f1c" stroke-width="4.2" stroke-linecap="round"/>
     
     </svg>

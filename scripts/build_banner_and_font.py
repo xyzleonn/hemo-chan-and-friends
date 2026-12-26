@@ -72,7 +72,8 @@ BOUNCES = [(-3.5, -5.5), (2.5, 4.0), (-2.0, -3.0), (3.0, 5.5), (-3.0, -2.0), (2.
 def render_word(text: str, y: float, canvas_w: float, scale: float = 1.0,
                 tracking: float = 10.0, animate_start: float | None = None,
                 step_s: float = 0.09, color_offset: int = 0, uid: str = "w",
-                playful: bool = True) -> tuple[str, float]:
+                playful: bool = True, visual_outline_px: float = 3.8,
+                visual_white_margin_px: float = 5.0) -> tuple[str, float]:
     total_w = sum((GLYPHS.get(ch.upper(), GLYPHS[" "])[0] + tracking) * scale for ch in text) - tracking * scale
     x = (canvas_w - total_w) / 2
     backs, outlines, fills, shadows, shines = [], [], [], [], []
@@ -80,8 +81,12 @@ def render_word(text: str, y: float, canvas_w: float, scale: float = 1.0,
     t = animate_start if animate_start is not None else 0.0
     c_idx = color_offset
 
-    # Render in unified global layer passes (just like the mascots!) so neighboring
-    # white borders merge cleanly instead of overlapping awkwardly!
+    # Mathematically compensate stroke widths by `scale` so line 1 (large) and line 2 (smaller)
+    # have 100% IDENTICAL visual dark outline & white sticker border thickness in pixels!
+    fill_sw = 10.0
+    ink_sw = fill_sw + 2.0 * (visual_outline_px / scale)
+    white_sw = ink_sw + 2.0 * (visual_white_margin_px / scale)
+
     for i, ch in enumerate(text):
         gw, d, (sx, sy) = GLYPHS.get(ch.upper(), GLYPHS[" "])
         if ch != " " and d:
@@ -91,12 +96,9 @@ def render_word(text: str, y: float, canvas_w: float, scale: float = 1.0,
             tx, ty = x, y + dy
             cx_g, cy_g = gw / 2, 30
 
-            # Bottom opaque cel-shadow clipped strictly to the lower band of the letter!
             defs.append(f'<clipPath id="{clip_id}"><rect x="-16" y="37" width="{gw + 32}" height="32"/></clipPath>')
 
             if animate_start is not None:
-                # Per-letter looping CSS @keyframes typing animation (universally supported in GitHub READMEs!)
-                # 7.0s loop: letter pops in at its delay, holds brightly, gently fades out at end, repeats forever
                 p_in = min(max((t / 7.0) * 100, 1.0), 65.0)
                 anim_style = (
                     f'@keyframes pop-{uid}-{i} {{ '
@@ -111,19 +113,19 @@ def render_word(text: str, y: float, canvas_w: float, scale: float = 1.0,
                 backs.append(
                     f'<g transform="translate({tx:.1f} {ty:.1f}) rotate({rot:.1f} {cx_g * scale:.1f} {cy_g * scale:.1f}) scale({scale:.3f})">'
                     f'<g class="ltr-{uid}-{i}">'
-                    f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>'
-                    f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round"/>'
-                    f'<path d="{d}" fill="none" stroke="{fill}" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>'
-                    f'<path d="{d}" fill="none" stroke="{shadow}" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#{clip_id})"/>'
+                    f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="{white_sw:.2f}" stroke-linecap="round" stroke-linejoin="round"/>'
+                    f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{ink_sw:.2f}" stroke-linecap="round" stroke-linejoin="round"/>'
+                    f'<path d="{d}" fill="none" stroke="{fill}" stroke-width="{fill_sw:.2f}" stroke-linecap="round" stroke-linejoin="round"/>'
+                    f'<path d="{d}" fill="none" stroke="{shadow}" stroke-width="{fill_sw:.2f}" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#{clip_id})"/>'
                     f'<circle cx="{sx}" cy="{sy}" r="2.6" fill="{shine}"/>'
                     f'</g></g>'
                 )
             else:
                 tr = f'transform="translate({tx:.1f} {ty:.1f}) rotate({rot:.1f} {cx_g * scale:.1f} {cy_g * scale:.1f}) scale({scale:.3f})"'
-                backs.append(f'<path {tr} d="{d}" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>')
-                outlines.append(f'<path {tr} d="{d}" fill="none" stroke="{INK}" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round"/>')
-                fills.append(f'<path {tr} d="{d}" fill="none" stroke="{fill}" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>')
-                shadows.append(f'<g {tr}><path d="{d}" fill="none" stroke="{shadow}" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#{clip_id})"/></g>')
+                backs.append(f'<path {tr} d="{d}" fill="none" stroke="#ffffff" stroke-width="{white_sw:.2f}" stroke-linecap="round" stroke-linejoin="round"/>')
+                outlines.append(f'<path {tr} d="{d}" fill="none" stroke="{INK}" stroke-width="{ink_sw:.2f}" stroke-linecap="round" stroke-linejoin="round"/>')
+                fills.append(f'<path {tr} d="{d}" fill="none" stroke="{fill}" stroke-width="{fill_sw:.2f}" stroke-linecap="round" stroke-linejoin="round"/>')
+                shadows.append(f'<g {tr}><path d="{d}" fill="none" stroke="{shadow}" stroke-width="{fill_sw:.2f}" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#{clip_id})"/></g>')
                 shines.append(f'<g {tr}><circle cx="{sx}" cy="{sy}" r="2.6" fill="{shine}"/></g>')
             t += step_s
             c_idx += 1
@@ -170,13 +172,15 @@ def build_banner(animated: bool = True, with_bg: bool = True) -> str:
     t2, _ = render_word("AND FRIENDS", 118, w, scale=0.86, tracking=12,
                         animate_start=(next_t + 0.12 if animated else None), step_s=0.08, color_offset=2, uid="t2")
 
+    # STRICT UNIFORM SCALE (0.56) for ALL 6 mascots -> 100% identical pixel outline width across the banner!
+    S = 0.56
     placements = [
-        ("plasmie", 88, 198, 0.54),
-        ("ery", 216, 200, 0.55),
-        ("thrombo", 342, 212, 0.48),
-        ("hemo", 434, 186, 0.61),
-        ("leuko", 584, 198, 0.55),
-        ("makro", 726, 200, 0.55),
+        ("plasmie", 82, 196, S),
+        ("ery", 210, 196, S),
+        ("thrombo", 330, 196, S),
+        ("hemo", 442, 196, S),
+        ("leuko", 580, 196, S),
+        ("makro", 726, 196, S),
     ]
     built = [(p, bm.build_char(p[0], "bn")) for p in placements]
     backs = "".join(f'<g transform="translate({p[1]}, {p[2]}) scale({p[3]})">{d[0]}</g>' for p, d in built)
