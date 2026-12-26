@@ -89,24 +89,28 @@ def render_word(text: str, y: float, canvas_w: float, scale: float = 1.0,
             defs.append(f'<clipPath id="{clip_id}"><rect x="-16" y="37" width="{gw + 32}" height="32"/></clipPath>')
 
             if animate_start is not None:
-                # Per-letter animated typing group (all layers of that letter appear together cleanly!)
-                anim_block = (
-                    f'<animate attributeName="opacity" from="0" to="1" begin="{t:.2f}s" dur="0.06s" fill="freeze"/>'
-                    f'<animateTransform attributeName="transform" type="translate" '
-                    f'values="{cx_g:.1f} {cy_g:.1f};{cx_g:.1f} {cy_g - 5:.1f};{cx_g:.1f} {cy_g:.1f}" '
-                    f'begin="{t:.2f}s" dur="0.22s" fill="freeze"/>'
+                # Per-letter looping CSS @keyframes typing animation (universally supported in GitHub READMEs!)
+                # 7.0s loop: letter pops in at its delay, holds brightly, gently fades out at end, repeats forever
+                p_in = min(max((t / 7.0) * 100, 1.0), 65.0)
+                anim_style = (
+                    f'@keyframes pop-{uid}-{i} {{ '
+                    f'0%, {max(p_in - 1.0, 0.0):.1f}% {{ opacity: 0; transform: translateY(8px); }} '
+                    f'{p_in + 1.5:.1f}% {{ opacity: 1; transform: translateY(-4px); }} '
+                    f'{p_in + 4.0:.1f}%, 88% {{ opacity: 1; transform: translateY(0px); }} '
+                    f'95%, 100% {{ opacity: 0; transform: translateY(0px); }} '
+                    f'}} '
+                    f'.ltr-{uid}-{i} {{ opacity: 0; animation: pop-{uid}-{i} 7s ease-out infinite; }}'
                 )
-                g_open = f'<g transform="translate({tx:.1f} {ty:.1f}) scale({scale:.3f})"><g opacity="0">{anim_block}<g transform="translate({-cx_g:.1f} {-cy_g:.1f})">'
-                g_close = '</g></g></g>'
-                # When animating, keep each letter atomic so its backing & fill pop together
+                defs.append(f'<style>{anim_style}</style>')
                 backs.append(
-                    f'{g_open}'
+                    f'<g transform="translate({tx:.1f} {ty:.1f}) scale({scale:.3f})">'
+                    f'<g class="ltr-{uid}-{i}">'
                     f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>'
                     f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="20.5" stroke-linecap="round" stroke-linejoin="round"/>'
                     f'<path d="{d}" fill="none" stroke="{fill}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>'
                     f'<path d="{d}" fill="none" stroke="{shadow}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#{clip_id})"/>'
                     f'<circle cx="{sx}" cy="{sy}" r="2.6" fill="{shine}"/>'
-                    f'{g_close}'
+                    f'</g></g>'
                 )
             else:
                 tr = f'transform="translate({tx:.1f} {ty:.1f}) scale({scale:.3f})"'
@@ -173,15 +177,21 @@ def build_banner(animated: bool = True, with_bg: bool = True) -> str:
     arts = "".join(f'<g transform="translate({p[1]}, {p[2]}) scale({p[3]})">{d[1]}</g>' for p, d in built)
 
     sparkles = """
+      <style>
+        @keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+        .tw1 { transform-box: fill-box; transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
+        .tw2 { transform-box: fill-box; transform-origin: center; animation: twinkle 2.9s ease-in-out 0.8s infinite; }
+        .tw3 { transform-box: fill-box; transform-origin: center; animation: twinkle 2.1s ease-in-out 0.4s infinite; }
+      </style>
       <g>
-        <path d="M96 64 L101 76 L113 81 L101 86 L96 98 L91 86 L79 81 L91 76 Z" fill="#ffb3c6"/>
-        <path d="M880 56 L885 68 L897 73 L885 78 L880 90 L875 78 L863 73 L875 68 Z" fill="#ffe184"/>
-        <path d="M824 148 L828 156 L836 160 L828 164 L824 172 L820 164 L812 160 L820 156 Z" fill="#9ad0ff"/>
-        <path d="M150 152 C143 145, 143 138, 149 138 C153 138, 153 142, 153 142 C153 142, 153 138, 157 138 C163 138, 163 145, 156 152 Z" fill="#ff9bb0"/>
-        <circle cx="62" cy="186" r="4.5" fill="#ffe184"/>
-        <circle cx="916" cy="204" r="5" fill="#ffb3c6"/>
-        <circle cx="932" cy="128" r="3.5" fill="#9ad0ff"/>
-        <circle cx="48" cy="118" r="3.5" fill="#b9a8de"/>
+        <path class="tw1" d="M96 64 L101 76 L113 81 L101 86 L96 98 L91 86 L79 81 L91 76 Z" fill="#ffb3c6"/>
+        <path class="tw2" d="M880 56 L885 68 L897 73 L885 78 L880 90 L875 78 L863 73 L875 68 Z" fill="#ffe184"/>
+        <path class="tw3" d="M824 148 L828 156 L836 160 L828 164 L824 172 L820 164 L812 160 L820 156 Z" fill="#9ad0ff"/>
+        <path class="tw1" d="M150 152 C143 145, 143 138, 149 138 C153 138, 153 142, 153 142 C153 142, 153 138, 157 138 C163 138, 163 145, 156 152 Z" fill="#ff9bb0"/>
+        <circle class="tw2" cx="62" cy="186" r="4.5" fill="#ffe184"/>
+        <circle class="tw3" cx="916" cy="204" r="5" fill="#ffb3c6"/>
+        <circle class="tw1" cx="932" cy="128" r="3.5" fill="#9ad0ff"/>
+        <circle class="tw2" cx="48" cy="118" r="3.5" fill="#b9a8de"/>
       </g>
     """
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{bg}{sparkles}{backs}{arts}{t1}{t2}</svg>'

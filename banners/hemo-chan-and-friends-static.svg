@@ -1,13 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" width="980" height="340"><defs><radialGradient id="bsky" cx="50%" cy="35%" r="75%"><stop offset="0%" stop-color="#2a214d"/><stop offset="100%" stop-color="#171329"/></radialGradient><radialGradient id="glow1" cx="20%" cy="30%" r="40%"><stop offset="0%" stop-color="#ff8fb8" stop-opacity="0.22"/><stop offset="100%" stop-color="#ff8fb8" stop-opacity="0"/></radialGradient><radialGradient id="glow2" cx="82%" cy="65%" r="42%"><stop offset="0%" stop-color="#8ec8ff" stop-opacity="0.20"/><stop offset="100%" stop-color="#8ec8ff" stop-opacity="0"/></radialGradient></defs><rect width="980" height="340" rx="28" fill="url(#bsky)"/><rect width="980" height="340" rx="28" fill="url(#glow1)"/><rect width="980" height="340" rx="28" fill="url(#glow2)"/>
+      <style>
+        @keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+        .tw1 { transform-box: fill-box; transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
+        .tw2 { transform-box: fill-box; transform-origin: center; animation: twinkle 2.9s ease-in-out 0.8s infinite; }
+        .tw3 { transform-box: fill-box; transform-origin: center; animation: twinkle 2.1s ease-in-out 0.4s infinite; }
+      </style>
       <g>
-        <path d="M96 64 L101 76 L113 81 L101 86 L96 98 L91 86 L79 81 L91 76 Z" fill="#ffb3c6"/>
-        <path d="M880 56 L885 68 L897 73 L885 78 L880 90 L875 78 L863 73 L875 68 Z" fill="#ffe184"/>
-        <path d="M824 148 L828 156 L836 160 L828 164 L824 172 L820 164 L812 160 L820 156 Z" fill="#9ad0ff"/>
-        <path d="M150 152 C143 145, 143 138, 149 138 C153 138, 153 142, 153 142 C153 142, 153 138, 157 138 C163 138, 163 145, 156 152 Z" fill="#ff9bb0"/>
-        <circle cx="62" cy="186" r="4.5" fill="#ffe184"/>
-        <circle cx="916" cy="204" r="5" fill="#ffb3c6"/>
-        <circle cx="932" cy="128" r="3.5" fill="#9ad0ff"/>
-        <circle cx="48" cy="118" r="3.5" fill="#b9a8de"/>
+        <path class="tw1" d="M96 64 L101 76 L113 81 L101 86 L96 98 L91 86 L79 81 L91 76 Z" fill="#ffb3c6"/>
+        <path class="tw2" d="M880 56 L885 68 L897 73 L885 78 L880 90 L875 78 L863 73 L875 68 Z" fill="#ffe184"/>
+        <path class="tw3" d="M824 148 L828 156 L836 160 L828 164 L824 172 L820 164 L812 160 L820 156 Z" fill="#9ad0ff"/>
+        <path class="tw1" d="M150 152 C143 145, 143 138, 149 138 C153 138, 153 142, 153 142 C153 142, 153 138, 157 138 C163 138, 163 145, 156 152 Z" fill="#ff9bb0"/>
+        <circle class="tw2" cx="62" cy="186" r="4.5" fill="#ffe184"/>
+        <circle class="tw3" cx="916" cy="204" r="5" fill="#ffb3c6"/>
+        <circle class="tw1" cx="932" cy="128" r="3.5" fill="#9ad0ff"/>
+        <circle class="tw2" cx="48" cy="118" r="3.5" fill="#b9a8de"/>
       </g>
     <g transform="translate(88, 198) scale(0.54)"><g fill="#ffffff" stroke="#ffffff" stroke-width="22.0" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="120" cy="54" rx="20" ry="6.2" transform="rotate(-5 120 54)"/><ellipse cx="72" cy="154" rx="14" ry="9" transform="rotate(44 72 154)"/><ellipse cx="168" cy="154" rx="14" ry="9" transform="rotate(-44 168 154)"/><ellipse cx="100" cy="188" rx="12" ry="8.5"/><ellipse cx="140" cy="188" rx="12" ry="8.5"/><path d="M120 68 C142 86, 168 112, 168 144 C168 172, 148 186, 120 186 C92 186, 72 172, 72 144 C72 112, 98 86, 120 68 Z"/></g></g><g transform="translate(216, 200) scale(0.55)"><g fill="#ffffff" stroke="#ffffff" stroke-width="22.0" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="60" cy="154" rx="14.5" ry="9" transform="rotate(46 60 154)"/><ellipse cx="180" cy="154" rx="14.5" ry="9" transform="rotate(-46 180 154)"/><ellipse cx="98" cy="188" rx="12" ry="8.5"/><ellipse cx="142" cy="188" rx="12" ry="8.5"/><ellipse cx="120" cy="136" rx="64" ry="50"/>
           <g transform="translate(158, 92) rotate(22)">
