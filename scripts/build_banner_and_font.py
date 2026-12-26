@@ -33,10 +33,10 @@ PALETTE = [
 # Cap line = 12, midline = 30, baseline = 48. Every letter shares exact height!
 # Third element: (shine_x, shine_y) for ONE clean top-left glossy shine dot/pill (zero dashed noise!)
 GLYPHS = {
-    "A": (42, "M9 48 L21 12 L33 48 M13 37 L29 37", (18, 22)),
-    "B": (40, "M10 12 L10 48 M10 12 C30 12, 31 29, 10 30 C32 30, 32 48, 10 48", (10, 18)),
+    "A": (50, "M9 48 L20 12 L30 12 L41 48 M14 39 L36 39", (20, 19)),
+    "B": (44, "M10 12 L10 48 M10 12 C35 12, 35 29, 10 30 C37 30, 37 48, 10 48", (10, 18)),
     "C": (38, "M30 17 C24 10, 9 12, 9 30 C9 48, 24 50, 30 43", (12, 19)),
-    "D": (40, "M10 12 L10 48 M10 12 C33 12, 33 48, 10 48", (10, 18)),
+    "D": (44, "M10 12 L10 48 M10 12 C38 12, 38 48, 10 48", (10, 18)),
     "E": (36, "M28 12 L10 12 L10 48 L28 48 M10 30 L24 30", (10, 18)),
     "F": (34, "M27 12 L10 12 L10 48 M10 30 L23 30", (10, 18)),
     "G": (42, "M31 17 C25 10, 9 12, 9 30 C9 48, 26 50, 33 41 L33 31 L22 31", (12, 19)),
@@ -47,10 +47,10 @@ GLYPHS = {
     "L": (34, "M10 12 L10 48 L27 48", (10, 18)),
     "M": (48, "M9 48 L9 12 L24 32 L39 12 L39 48", (9, 18)),
     "N": (42, "M10 48 L10 12 L32 48 L32 12", (10, 18)),
-    "O": (42, "M21 11 C9 11, 8 20, 8 30 C8 40, 9 49, 21 49 C33 49, 34 40, 34 30 C34 20, 33 11, 21 11 Z", (12, 19)),
-    "P": (38, "M10 48 L10 12 C32 12, 32 31, 10 31", (10, 18)),
-    "Q": (44, "M21 11 C9 11, 8 20, 8 30 C8 40, 9 49, 21 49 C33 49, 34 40, 34 30 C34 20, 33 11, 21 11 Z M27 40 L36 48", (12, 19)),
-    "R": (40, "M10 48 L10 12 C32 12, 32 30, 10 30 M20 30 L31 48", (10, 18)),
+    "O": (46, "M23 11 C9 11, 8 20, 8 30 C8 40, 9 49, 23 49 C37 49, 38 40, 38 30 C38 20, 37 11, 23 11 Z", (12, 19)),
+    "P": (42, "M10 48 L10 12 C36 12, 36 32, 10 32", (10, 18)),
+    "Q": (48, "M23 11 C9 11, 8 20, 8 30 C8 40, 9 49, 23 49 C37 49, 38 40, 38 30 C38 20, 37 11, 23 11 Z M30 40 L39 48", (12, 19)),
+    "R": (44, "M10 48 L10 12 C36 12, 36 31, 10 31 M22 31 L34 48", (10, 18)),
     "S": (38, "M29 17 C25 10, 10 11, 10 20 C10 30, 29 29, 29 40 C29 49, 12 50, 9 42", (13, 17)),
     "T": (38, "M7 12 L31 12 M19 12 L19 48", (12, 12)),
     "U": (42, "M10 12 L10 36 C10 50, 32 50, 32 36 L32 12", (10, 18)),
@@ -105,19 +105,19 @@ def render_word(text: str, y: float, canvas_w: float, scale: float = 1.0,
                 backs.append(
                     f'<g transform="translate({tx:.1f} {ty:.1f}) scale({scale:.3f})">'
                     f'<g class="ltr-{uid}-{i}">'
-                    f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>'
-                    f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="20.5" stroke-linecap="round" stroke-linejoin="round"/>'
-                    f'<path d="{d}" fill="none" stroke="{fill}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>'
-                    f'<path d="{d}" fill="none" stroke="{shadow}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#{clip_id})"/>'
+                    f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>'
+                    f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round"/>'
+                    f'<path d="{d}" fill="none" stroke="{fill}" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>'
+                    f'<path d="{d}" fill="none" stroke="{shadow}" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#{clip_id})"/>'
                     f'<circle cx="{sx}" cy="{sy}" r="2.6" fill="{shine}"/>'
                     f'</g></g>'
                 )
             else:
                 tr = f'transform="translate({tx:.1f} {ty:.1f}) scale({scale:.3f})"'
                 backs.append(f'<path {tr} d="{d}" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>')
-                outlines.append(f'<path {tr} d="{d}" fill="none" stroke="{INK}" stroke-width="20.5" stroke-linecap="round" stroke-linejoin="round"/>')
-                fills.append(f'<path {tr} d="{d}" fill="none" stroke="{fill}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>')
-                shadows.append(f'<g {tr}><path d="{d}" fill="none" stroke="{shadow}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#{clip_id})"/></g>')
+                outlines.append(f'<path {tr} d="{d}" fill="none" stroke="{INK}" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round"/>')
+                fills.append(f'<path {tr} d="{d}" fill="none" stroke="{fill}" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>')
+                shadows.append(f'<g {tr}><path d="{d}" fill="none" stroke="{shadow}" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#{clip_id})"/></g>')
                 shines.append(f'<g {tr}><circle cx="{sx}" cy="{sy}" r="2.6" fill="{shine}"/></g>')
             t += step_s
             c_idx += 1
