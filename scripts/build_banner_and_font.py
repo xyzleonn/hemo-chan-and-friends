@@ -9,10 +9,11 @@ import os
 import subprocess
 import sys
 
-sys.path.insert(0, "/home/leon/.gemini/antigravity/brain/b6f11238-6be8-483d-a5a1-348b32efd579/scratch")
+SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SCRIPTS_DIR)
 import build_mascots as bm
 
-REPO = "/home/leon/.gemini/antigravity/brain/b6f11238-6be8-483d-a5a1-348b32efd579/scratch/hemo-chan-and-friends"
+REPO = os.path.dirname(SCRIPTS_DIR)
 FONT_DIR = os.path.join(REPO, "font")
 BANNER_DIR = os.path.join(REPO, "banners")
 os.makedirs(FONT_DIR, exist_ok=True)
@@ -74,6 +75,8 @@ def render_word(text: str, y: float, canvas_w: float, scale: float = 1.0,
                 step_s: float = 0.09, color_offset: int = 0, uid: str = "w",
                 playful: bool = True, visual_outline_px: float = 3.8,
                 visual_white_margin_px: float = 5.0) -> tuple[str, float]:
+    if scale <= 0:
+        raise ValueError("scale must be positive")
     total_w = sum((GLYPHS.get(ch.upper(), GLYPHS[" "])[0] + tracking) * scale for ch in text) - tracking * scale
     x = (canvas_w - total_w) / 2
     backs, outlines, fills, shadows, shines = [], [], [], [], []

@@ -30,7 +30,7 @@ Every single rule below is **non-negotiable**. Violating even one creates subtle
   - When simulating an outlined ring via two concentric strokes (`W_out` in `#4a1f1c`, `W_in` in fill color), the visible dark border thickness on each side is `(W_out - W_in) / 2`.
   - To match the solid `6.0px` outline visually, you MUST satisfy:
     $$W_{\text{out}} = W_{\text{in}} + 2 \times \text{SW}_{\text{ring}}$$
-    with $\text{SW}_{\text{ring}} \in [5.5, 6.0]$. Example: `W_in = 6.0`, `W_out = 17.5` (`5.75px` visible border on each edge — visually indistinguishable from `6.0px`).
+    with $\text{SW}_{\text{ring}} \in [5.5, 6.0]$. Implemented values for Plasmie's halo: `W_in = 5.4`, `W_out = 16.6` (`5.6px` visible border on each edge — visually indistinguishable from `6.0px`).
 - **Face Detail Strokes ONLY**:
   - Eyes: solid `#4a1f1c` circles `r = 5.6` (no white specular dots).
   - Mouth: `stroke="#4a1f1c" stroke-width="4.2" stroke-linecap="round"`.
@@ -44,7 +44,7 @@ Every single rule below is **non-negotiable**. Violating even one creates subtle
   - The backing stroke width for that shape MUST be:
     $$W_{\text{white}} = 2 \times (R_{\text{ink}} + 8.0)$$
   - For filled `6.0px`-stroked shapes ($R_{\text{ink}} = 3.0$): **`stroke-width="22.0"`** (`fill="#ffffff"`).
-  - For hollow double-stroked shapes like the halo ($W_{\text{out}} = 17.5 \Rightarrow R_{\text{ink}} = 8.75$): **`stroke-width="33.5"`** (`fill="none"`).
+  - For hollow double-stroked shapes like the halo ($W_{\text{out}} = 16.6 \Rightarrow R_{\text{ink}} = 8.3$): **`stroke-width="32.6"`** (`fill="none"`).
   - For open motion strokes ($W = 4.5 \Rightarrow R_{\text{ink}} = 2.25$): **`stroke-width="20.5"`** (`fill="none"`).
 
 ---
@@ -53,9 +53,9 @@ Every single rule below is **non-negotiable**. Violating even one creates subtle
 
 1. **White Die-Cut Backing** (pure vector, exact Law B widths per element)
 2. **Back Props** (cape body behind shoulders, bear ears behind head)
-3. **Feet** (`cy = 188`, `rx = 12`, `ry = 8.5`, `SW = 6.0`)
-4. **Arms** — **closed rounded pill ellipses** tucked cleanly behind the body outline, lowered (`cy = 152..156`) and angled downward (`±42°..46°`) so they always read as cute stubby arms (never ears)
-5. **Body 3-Pass Renderer (`crisp_body`)**:
+3. **Feet** (default `cy = 188`, `rx = 12`, `ry = 8.5`, `SW = 6.0`; compact exception: `thrombo` uses `rx = 11`, `ry = 8`)
+4. **Arms** — **closed rounded pill ellipses** tucked cleanly behind the body outline, default lowered (`cy = 152..156`) and angled downward (`±42°..46°`) so they read as cute stubby arms (exceptions: `hemo` right waving arm `cy = 128`, `leuko` cape clearance `cy = 146, ±34°`, `thrombo` compact `cy = 160`)
+5. **Body 3-Pass Renderer (`crisp_shape`)**:
    - **Pass A**: 100% opaque base fill (`stroke="none"`)
    - **Pass B** *(inside `<clipPath>`)*: 100% opaque cel-shadow crescent + internal body features (RBC dimple, **edge-to-edge wrapping cape collar**) + 100% opaque top-left shine pill (`stroke-width="7"`)
    - **Pass C**: `#4a1f1c` `6.0px` body outline (`fill="none"`) drawn **strictly LAST on top** so shadows and wrapped collars never bleed over or wash out the outline!
@@ -83,9 +83,9 @@ Never use `opacity` on shadows, highlights, or blush. Always use exact solid hex
 ---
 
 ## 5. Typography Consistency ("Hemo Bubble")
-- Every glyph shares the exact same `SW`-matched espresso outline (`#4a1f1c`), pure-vector white die-cut backing, opaque 2-tone bottom cel-shadow, and single top-left gloss dot.
+- Every glyph shares the `#4a1f1c` espresso outline, pure-vector white die-cut backing, opaque 2-tone bottom cel-shadow, and single top-left gloss dot (`visual_outline_px = 3.8`, `visual_white_margin_px = 5.0` by default).
 - Counter rule: Closed counters (`A`, `B`, `D`, `O`, `P`, `Q`, `R`, `&`) must leave clear negative space inside the outline stroke — never pinch shut.
-- Multi-line banner rule: Compensate stroke widths by line scale (`stroke / scale`) so a larger headline line and a smaller subtitle line exhibit the **exact same visual outline thickness in pixels**.
+- Multi-line banner rule: Compensate stroke widths by line scale (`fill_sw + 2 * (visual / scale)`) so a larger headline line and a smaller subtitle line exhibit the **exact same visual outline thickness in pixels**.
 
 ---
 
