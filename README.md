@@ -1,10 +1,23 @@
 # Hemo-chan & Friends
 
-A free-to-use collection of cute, crisp **blood-cell mascot vector stickers** inspired by Sanrio-style character crews and the Blood aesthetic.
+![Hemo-chan & Friends Animated Banner](banners/hemo-chan-and-friends-typing.svg)
 
-![Hemo-chan & Friends Group Portrait](previews/group.png)
+A free-to-use collection of cute, crisp **blood-cell mascot vector stickers** and a custom **Hemo Bubble** display font inspired by Sanrio-style character crews and the Blood aesthetic.
 
-> **Free for everyone!** Every SVG, PNG preview, generator script, and the art-style skill in this repository is dedicated to the **public domain (CC0 1.0)**. You are free to use, remix, modify, redistribute, and customize them for any project — personal or commercial — no permission or attribution needed.
+> **Free for everyone!** Every SVG, PNG preview, banner, font glyph, generator script, and the art-style skill in this repository is dedicated to the **public domain (CC0 1.0)**. You are free to use, remix, modify, redistribute, and customize them for any project — personal or commercial — no permission or attribution needed.
+
+---
+
+## Hemo Bubble Font
+
+A custom rounded pastel bubble-sticker vector font (`A–Z`, `&`, `!`) designed to match the mascots' thick `#4a1f1c` espresso outlines, white die-cut borders, and glossy shine pills.
+
+![Hemo Bubble Font Specimen](font/hemo-bubble-specimen.png)
+
+- **Font specimen:** [`font/hemo-bubble-specimen.svg`](font/hemo-bubble-specimen.svg) · [`font/hemo-bubble-specimen.png`](font/hemo-bubble-specimen.png)
+- **Animated typing banner:** [`banners/hemo-chan-and-friends-typing.svg`](banners/hemo-chan-and-friends-typing.svg)
+- **Static banner:** [`banners/hemo-chan-and-friends.png`](banners/hemo-chan-and-friends.png) · [`banners/hemo-chan-and-friends-static.svg`](banners/hemo-chan-and-friends-static.svg)
+- **Generator:** [`scripts/build_banner_and_font.py`](scripts/build_banner_and_font.py) — type any text you want!
 
 ---
 
@@ -47,6 +60,7 @@ The reproducible Python generator script is in [`scripts/build_mascots.py`](scri
 
 ```bash
 python3 scripts/build_mascots.py
+python3 scripts/build_banner_and_font.py
 ```
 
 ---
