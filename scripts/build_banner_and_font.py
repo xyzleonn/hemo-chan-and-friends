@@ -195,11 +195,11 @@ def build_banner(animated: bool = True, with_bg: bool = True) -> str:
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{bg}{sparkles}{backs}{arts}{t1}{t2}</svg>'
 
 
-# Write font specimen
+# Write transparent font specimen (adapts to light & dark themes)
 spec_svg = os.path.join(FONT_DIR, "hemo-bubble-specimen.svg")
 spec_png = os.path.join(FONT_DIR, "hemo-bubble-specimen.png")
 with open(spec_svg, "w", encoding="utf-8") as f:
-    f.write(build_font_specimen(with_bg=True))
+    f.write(build_font_specimen(with_bg=False))
 subprocess.run(["rsvg-convert", "-w", "980", "-h", "390", spec_svg, "-o", spec_png], check=True)
 
 # Write animated typing banner SVG + crisp static PNG banner

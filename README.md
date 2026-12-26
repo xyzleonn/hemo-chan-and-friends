@@ -14,7 +14,7 @@ A custom rounded pastel bubble-sticker vector font (`A–Z`, `&`, `!`) designed 
 
 ![Hemo Bubble Font Specimen](font/hemo-bubble-specimen.png)
 
-- **Font specimen:** [`font/hemo-bubble-specimen.svg`](font/hemo-bubble-specimen.svg) · [`font/hemo-bubble-specimen.png`](font/hemo-bubble-specimen.png)
+- **Font specimen (transparent):** [`font/hemo-bubble-specimen.svg`](font/hemo-bubble-specimen.svg) · [`font/hemo-bubble-specimen.png`](font/hemo-bubble-specimen.png)
 - **Animated typing banner:** [`banners/hemo-chan-and-friends-typing.svg`](banners/hemo-chan-and-friends-typing.svg)
 - **Static banner:** [`banners/hemo-chan-and-friends.png`](banners/hemo-chan-and-friends.png) · [`banners/hemo-chan-and-friends-static.svg`](banners/hemo-chan-and-friends-static.svg)
 - **Generator:** [`scripts/build_banner_and_font.py`](scripts/build_banner_and_font.py) — type any text you want!
@@ -22,6 +22,10 @@ A custom rounded pastel bubble-sticker vector font (`A–Z`, `&`, `!`) designed 
 ---
 
 ## Meet the Crew
+
+![Hemo-chan & Friends Group Portrait](previews/group.png)
+
+All mascot SVGs and PNGs have **true transparent RGBA backgrounds** with crisp white die-cut sticker borders, so they look great on both light and dark themes.
 
 | Preview | Name | Role | Color Palette | Description | Files |
 | :---: | :--- | :--- | :--- | :--- | :--- |
