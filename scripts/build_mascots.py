@@ -8,12 +8,13 @@ Follows every invariant in skills/hemo-sticker-style/SKILL.md:
 - Native proportions inside 240x240 so group portraits & banners use ONE uniform scale for all 6 mascots
 - Edge-to-edge clipped anatomical cape collar wrapping cleanly into Leuko-san's cape
 """
+import argparse
 import os
+import shutil
 import subprocess
+import sys
 
-REPO = "/home/leon/.gemini/antigravity/brain/b6f11238-6be8-483d-a5a1-348b32efd579/scratch/hemo-chan-and-friends"
-OUT_DIR = "/home/leon/.gemini/antigravity/brain/b6f11238-6be8-483d-a5a1-348b32efd579/scratch/v5"
-os.makedirs(OUT_DIR, exist_ok=True)
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 INK = "#4a1f1c"
 SW = 6.0            # Universal structural outline thickness
@@ -321,32 +322,49 @@ def write_group(with_bg: bool = False) -> str:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Generate Hemo-chan & Friends SVGs and PNG previews.")
+    parser.add_argument("--qa-dir", default=None, help="Optional directory to also write dark-sky QA preview PNGs.")
+    parser.add_argument("--svg-only", action="store_true", help="Skip PNG rendering via rsvg-convert.")
+    args = parser.parse_args()
+
+    render_png = not args.svg_only
+    if render_png and shutil.which("rsvg-convert") is None:
+        print("Error: rsvg-convert not found. Install librsvg or pass --svg-only.", file=sys.stderr)
+        sys.exit(1)
+
+    if args.qa_dir:
+        os.makedirs(args.qa_dir, exist_ok=True)
+
     names = ["hemo", "ery", "leuko", "thrombo", "plasmie", "makro"]
     for n in names:
-        # 1. Transparent SVG + RGBA PNG in repo
         svg_path = os.path.join(REPO, "svgs", f"{n}.svg")
         png_path = os.path.join(REPO, "previews", f"{n}.png")
         with open(svg_path, "w", encoding="utf-8") as f:
             f.write(write_single(n, with_bg=False))
-        subprocess.run(["rsvg-convert", "-w", "420", "-h", "420", svg_path, "-o", png_path], check=True)
+        if render_png:
+            subprocess.run(["rsvg-convert", "-w", "420", "-h", "420", svg_path, "-o", png_path], check=True)
 
-        # 2. Dark-sky QA preview PNG in scratch/v5 so white borders are crystal visible
-        qa_svg = os.path.join(OUT_DIR, f"{n}_qa.svg")
-        qa_png = os.path.join(OUT_DIR, f"{n}_qa.png")
-        with open(qa_svg, "w", encoding="utf-8") as f:
-            f.write(write_single(n, with_bg=True))
-        subprocess.run(["rsvg-convert", "-w", "480", "-h", "480", qa_svg, "-o", qa_png], check=True)
+        if args.qa_dir:
+            qa_svg = os.path.join(args.qa_dir, f"{n}_qa.svg")
+            qa_png = os.path.join(args.qa_dir, f"{n}_qa.png")
+            with open(qa_svg, "w", encoding="utf-8") as f:
+                f.write(write_single(n, with_bg=True))
+            if render_png:
+                subprocess.run(["rsvg-convert", "-w", "480", "-h", "480", qa_svg, "-o", qa_png], check=True)
 
     grp_svg = os.path.join(REPO, "svgs", "group.svg")
     grp_png = os.path.join(REPO, "previews", "group.png")
     with open(grp_svg, "w", encoding="utf-8") as f:
         f.write(write_group(with_bg=False))
-    subprocess.run(["rsvg-convert", "-w", "980", "-h", "240", grp_svg, "-o", grp_png], check=True)
+    if render_png:
+        subprocess.run(["rsvg-convert", "-w", "980", "-h", "240", grp_svg, "-o", grp_png], check=True)
 
-    grp_qa_svg = os.path.join(OUT_DIR, "group_qa.svg")
-    grp_qa_png = os.path.join(OUT_DIR, "group_qa.png")
-    with open(grp_qa_svg, "w", encoding="utf-8") as f:
-        f.write(write_group(with_bg=True))
-    subprocess.run(["rsvg-convert", "-w", "980", "-h", "240", grp_qa_svg, "-o", grp_qa_png], check=True)
+    if args.qa_dir:
+        grp_qa_svg = os.path.join(args.qa_dir, "group_qa.svg")
+        grp_qa_png = os.path.join(args.qa_dir, "group_qa.png")
+        with open(grp_qa_svg, "w", encoding="utf-8") as f:
+            f.write(write_group(with_bg=True))
+        if render_png:
+            subprocess.run(["rsvg-convert", "-w", "980", "-h", "240", grp_qa_svg, "-o", grp_qa_png], check=True)
 
-    print("Rendered all v5 repo SVGs, transparent RGBA PNGs, and dark-sky QA PNGs!")
+    print("Rendered all v5 repo SVGs" + (" and PNG previews!" if render_png else " (--svg-only)!"))
