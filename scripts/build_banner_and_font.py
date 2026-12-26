@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 Generates the custom "Hemo Bubble" cute vector display font (A-Z, &, !)
-and the animated + static "Hemo Chan and Friends" banner matching the
-Hemo-chan & Friends sticker art style.
+and the animated + static "Hemo Chan and Friends" banner using the EXACT
+same mathematical 2-tone opaque cel-shading + crisp vector outline tactic
+as the Hemo-chan & Friends mascots.
 """
 import os
 import subprocess
@@ -18,127 +19,119 @@ os.makedirs(FONT_DIR, exist_ok=True)
 os.makedirs(BANNER_DIR, exist_ok=True)
 
 INK = "#4a1f1c"
+# (base_fill, opaque_bottom_shadow, shine_dot) — exact same mascot palette!
 PALETTE = [
-    ("#ff8f99", "#ffd6db"),  # strawberry pink
-    ("#fff4d6", "#ffffff"),  # mochi cream
-    ("#ffd97d", "#fff5cc"),  # butter yellow
-    ("#9ad0ff", "#e0f2ff"),  # sky blue
-    ("#b9a8de", "#eae3f8"),  # cozy lavender
-    ("#ef5b63", "#ffb3b8"),  # coral crimson
+    ("#ff8f99", "#eb6a78", "#ffd4d9"),  # strawberry pink
+    ("#fff4d6", "#edd7a6", "#ffffff"),  # mochi cream
+    ("#ffd97d", "#f0b854", "#fff4c9"),  # butter yellow
+    ("#9ad0ff", "#72b2ed", "#e3f3ff"),  # sky blue
+    ("#b9a8de", "#9a87c7", "#e6dff7"),  # cozy lavender
+    ("#ef5b63", "#d1434f", "#ffa8ae"),  # coral crimson
 ]
 
-# Hand-tuned chunky single-stroke skeleton glyphs in a 0..44 x 0..56 box.
-# Rendered with thick round-capped/round-joined stacked strokes for smooth
-# bubble-sticker Sanrio lettering!
+# Clean, mathematically balanced bubble skeletons in 0..w x 0..60
+# Cap line = 12, midline = 30, baseline = 48. Every letter shares exact height!
+# Third element: (shine_x, shine_y) for ONE clean top-left glossy shine dot/pill (zero dashed noise!)
 GLYPHS = {
-    "A": (44, "M8 50 L22 10 L36 50 M13 36 L31 36"),
-    "B": (42, "M10 10 L10 50 M10 10 C32 8, 34 28, 10 29 C36 29, 36 52, 10 50"),
-    "C": (40, "M34 17 C24 4, 8 10, 8 30 C8 50, 24 56, 34 43"),
-    "D": (42, "M10 10 L10 50 M10 10 C36 8, 36 52, 10 50"),
-    "E": (38, "M32 10 L10 10 L10 50 L32 50 M10 30 L28 30"),
-    "F": (36, "M31 10 L10 10 L10 50 M10 30 L27 30"),
-    "G": (44, "M35 17 C25 4, 8 10, 8 30 C8 50, 26 56, 36 42 L36 30 L24 30"),
-    "H": (44, "M10 10 L10 50 M34 10 L34 50 M10 30 L34 30"),
-    "I": (24, "M12 10 L12 50"),
-    "J": (36, "M28 10 L28 39 C28 53, 8 54, 8 42"),
-    "K": (42, "M10 10 L10 50 M33 11 L12 31 L34 50"),
-    "L": (36, "M10 10 L10 50 L31 50"),
-    "M": (50, "M9 50 L9 10 L25 32 L41 10 L41 50"),
-    "N": (44, "M10 50 L10 10 L34 50 L34 10"),
-    "O": (44, "M22 9 C8 9, 6 20, 6 30 C6 40, 8 51, 22 51 C36 51, 38 40, 38 30 C38 20, 36 9, 22 9 Z"),
-    "P": (40, "M10 50 L10 10 C34 8, 34 32, 10 31"),
-    "Q": (46, "M22 9 C8 9, 6 20, 6 30 C6 40, 8 51, 22 51 C36 51, 38 40, 38 30 C38 20, 36 9, 22 9 Z M28 40 L39 51"),
-    "R": (42, "M10 50 L10 10 C34 8, 34 30, 10 30 M20 30 L34 50"),
-    "S": (40, "M32 16 C28 7, 10 8, 10 19 C10 31, 32 28, 32 41 C32 52, 12 53, 8 43"),
-    "T": (40, "M6 10 L34 10 M20 10 L20 50"),
-    "U": (44, "M10 10 L10 36 C10 54, 34 54, 34 36 L34 10"),
-    "V": (44, "M8 10 L22 50 L36 10"),
-    "W": (54, "M7 10 L16 50 L27 24 L38 50 L47 10"),
-    "X": (42, "M9 10 L33 50 M33 10 L9 50"),
-    "Y": (42, "M8 10 L21 29 L34 10 M21 29 L21 50"),
-    "Z": (40, "M9 10 L31 10 L9 50 L31 50"),
-    "&": (44, "M34 49 L14 23 C8 14, 17 6, 25 10 C31 13, 28 22, 18 27 C6 33, 6 50, 20 50 C28 50, 34 42, 36 33"),
-    "!": (24, "M12 10 L12 34 M12 49 L12 50"),
-    " ": (22, ""),
+    "A": (42, "M9 48 L21 12 L33 48 M13 37 L29 37", (18, 22)),
+    "B": (40, "M10 12 L10 48 M10 12 C30 12, 31 29, 10 30 C32 30, 32 48, 10 48", (10, 18)),
+    "C": (38, "M30 17 C24 10, 9 12, 9 30 C9 48, 24 50, 30 43", (12, 19)),
+    "D": (40, "M10 12 L10 48 M10 12 C33 12, 33 48, 10 48", (10, 18)),
+    "E": (36, "M28 12 L10 12 L10 48 L28 48 M10 30 L24 30", (10, 18)),
+    "F": (34, "M27 12 L10 12 L10 48 M10 30 L23 30", (10, 18)),
+    "G": (42, "M31 17 C25 10, 9 12, 9 30 C9 48, 26 50, 33 41 L33 31 L22 31", (12, 19)),
+    "H": (42, "M10 12 L10 48 M32 12 L32 48 M10 30 L32 30", (10, 18)),
+    "I": (22, "M11 12 L11 48", (11, 18)),
+    "J": (34, "M25 12 L25 38 C25 50, 9 50, 9 41", (25, 18)),
+    "K": (40, "M10 12 L10 48 M31 12 L12 30 L31 48", (10, 18)),
+    "L": (34, "M10 12 L10 48 L27 48", (10, 18)),
+    "M": (48, "M9 48 L9 12 L24 32 L39 12 L39 48", (9, 18)),
+    "N": (42, "M10 48 L10 12 L32 48 L32 12", (10, 18)),
+    "O": (42, "M21 11 C9 11, 8 20, 8 30 C8 40, 9 49, 21 49 C33 49, 34 40, 34 30 C34 20, 33 11, 21 11 Z", (12, 19)),
+    "P": (38, "M10 48 L10 12 C32 12, 32 31, 10 31", (10, 18)),
+    "Q": (44, "M21 11 C9 11, 8 20, 8 30 C8 40, 9 49, 21 49 C33 49, 34 40, 34 30 C34 20, 33 11, 21 11 Z M27 40 L36 48", (12, 19)),
+    "R": (40, "M10 48 L10 12 C32 12, 32 30, 10 30 M20 30 L31 48", (10, 18)),
+    "S": (38, "M29 17 C25 10, 10 11, 10 20 C10 30, 29 29, 29 40 C29 49, 12 50, 9 42", (13, 17)),
+    "T": (38, "M7 12 L31 12 M19 12 L19 48", (12, 12)),
+    "U": (42, "M10 12 L10 36 C10 50, 32 50, 32 36 L32 12", (10, 18)),
+    "V": (42, "M9 12 L21 48 L33 12", (11, 18)),
+    "W": (52, "M8 12 L16 48 L26 24 L36 48 L44 12", (10, 18)),
+    "X": (40, "M9 12 L31 48 M31 12 L9 48", (11, 17)),
+    "Y": (40, "M9 12 L20 29 L31 12 M20 29 L20 48", (11, 17)),
+    "Z": (38, "M9 12 L29 12 L9 48 L29 48", (13, 12)),
+    "&": (42, "M31 47 L13 24 C8 16, 16 10, 23 13 C28 16, 26 23, 17 28 C7 33, 7 48, 19 48 C26 48, 31 41, 33 34", (15, 16)),
+    "!": (22, "M11 12 L11 33 M11 47 L11 48", (11, 18)),
+    " ": (20, "", (0, 0)),
 }
-
-# Subtle playful vertical bounce / rotation per character index
-BOUNCES = [(-2, -3), (1, 2), (-1, -2), (2, 3), (-2, -1), (1, -3), (-1, 2)]
-
-
-def render_glyph(ch: str, fill: str, shine: str, delay_s: float | None = None,
-                 scale: float = 1.0, rot: float = 0.0, tx: float = 0.0, ty: float = 0.0) -> str:
-    w, d = GLYPHS.get(ch.upper(), GLYPHS[" "])
-    if not d:
-        return ""
-    # 4-pass stacked round-stroke bubble letter (white sticker -> dark espresso -> pastel fill -> tiny top shine)
-    if delay_s is not None:
-        cx_g, cy_g = w / 2, 30
-        anim_block = (
-            f'<animate attributeName="opacity" from="0" to="1" begin="{delay_s:.2f}s" dur="0.06s" fill="freeze"/>'
-            f'<animateTransform attributeName="transform" type="translate" '
-            f'values="{cx_g:.1f} {cy_g:.1f};{cx_g:.1f} {cy_g - 6:.1f};{cx_g:.1f} {cy_g:.1f}" '
-            f'begin="{delay_s:.2f}s" dur="0.24s" fill="freeze"/>'
-        )
-        inner_open = f'<g opacity="0">{anim_block}<g transform="translate({-cx_g:.1f} {-cy_g:.1f})">'
-        inner_close = '</g></g>'
-    else:
-        inner_open = '<g>'
-        inner_close = '</g>'
-
-    return (
-        f'<g transform="translate({tx:.1f} {ty:.1f}) rotate({rot:.1f} {w/2:.1f} 30) scale({scale:.2f})">'
-        f'{inner_open}'
-        f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>'
-        f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>'
-        f'<path d="{d}" fill="none" stroke="{fill}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>'
-        f'<path d="{d}" fill="none" stroke="{shine}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" '
-        f'transform="translate(-1.6 -2.2)" stroke-dasharray="10 18"/>'
-        f'{inner_close}'
-        f'</g>'
-    )
 
 
 def render_word(text: str, y: float, canvas_w: float, scale: float = 1.0,
-                tracking: float = 6.0, animate_start: float | None = None,
-                step_s: float = 0.11, color_offset: int = 0) -> tuple[str, float]:
+                tracking: float = 10.0, animate_start: float | None = None,
+                step_s: float = 0.09, color_offset: int = 0, uid: str = "w") -> tuple[str, float]:
     total_w = sum((GLYPHS.get(ch.upper(), GLYPHS[" "])[0] + tracking) * scale for ch in text) - tracking * scale
     x = (canvas_w - total_w) / 2
-    out = []
+    backs, outlines, fills, shadows, shines = [], [], [], [], []
+    defs = []
     t = animate_start if animate_start is not None else 0.0
     c_idx = color_offset
+
+    # Render in unified global layer passes (just like the mascots!) so neighboring
+    # white borders merge cleanly instead of overlapping awkwardly!
     for i, ch in enumerate(text):
-        gw = GLYPHS.get(ch.upper(), GLYPHS[" "])[0]
-        if ch != " ":
-            fill, shine = PALETTE[c_idx % len(PALETTE)]
-            dy, rot = BOUNCES[i % len(BOUNCES)]
-            delay = t if animate_start is not None else None
-            out.append(render_glyph(ch, fill, shine, delay_s=delay, scale=scale, rot=rot, tx=x, ty=y + dy))
+        gw, d, (sx, sy) = GLYPHS.get(ch.upper(), GLYPHS[" "])
+        if ch != " " and d:
+            fill, shadow, shine = PALETTE[c_idx % len(PALETTE)]
+            clip_id = f"fc-{uid}-{i}"
+            tx, ty = x, y
+            cx_g, cy_g = gw / 2, 30
+
+            # Bottom opaque cel-shadow clipped strictly to the lower band of the letter!
+            defs.append(f'<clipPath id="{clip_id}"><rect x="-16" y="37" width="{gw + 32}" height="32"/></clipPath>')
+
+            if animate_start is not None:
+                # Per-letter animated typing group (all layers of that letter appear together cleanly!)
+                anim_block = (
+                    f'<animate attributeName="opacity" from="0" to="1" begin="{t:.2f}s" dur="0.06s" fill="freeze"/>'
+                    f'<animateTransform attributeName="transform" type="translate" '
+                    f'values="{cx_g:.1f} {cy_g:.1f};{cx_g:.1f} {cy_g - 5:.1f};{cx_g:.1f} {cy_g:.1f}" '
+                    f'begin="{t:.2f}s" dur="0.22s" fill="freeze"/>'
+                )
+                g_open = f'<g transform="translate({tx:.1f} {ty:.1f}) scale({scale:.3f})"><g opacity="0">{anim_block}<g transform="translate({-cx_g:.1f} {-cy_g:.1f})">'
+                g_close = '</g></g></g>'
+                # When animating, keep each letter atomic so its backing & fill pop together
+                backs.append(
+                    f'{g_open}'
+                    f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>'
+                    f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="20.5" stroke-linecap="round" stroke-linejoin="round"/>'
+                    f'<path d="{d}" fill="none" stroke="{fill}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>'
+                    f'<path d="{d}" fill="none" stroke="{shadow}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#{clip_id})"/>'
+                    f'<circle cx="{sx}" cy="{sy}" r="2.6" fill="{shine}"/>'
+                    f'{g_close}'
+                )
+            else:
+                tr = f'transform="translate({tx:.1f} {ty:.1f}) scale({scale:.3f})"'
+                backs.append(f'<path {tr} d="{d}" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>')
+                outlines.append(f'<path {tr} d="{d}" fill="none" stroke="{INK}" stroke-width="20.5" stroke-linecap="round" stroke-linejoin="round"/>')
+                fills.append(f'<path {tr} d="{d}" fill="none" stroke="{fill}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>')
+                shadows.append(f'<g {tr}><path d="{d}" fill="none" stroke="{shadow}" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#{clip_id})"/></g>')
+                shines.append(f'<g {tr}><circle cx="{sx}" cy="{sy}" r="2.6" fill="{shine}"/></g>')
             t += step_s
             c_idx += 1
         x += (gw + tracking) * scale
-    return "".join(out), t
+
+    defs_str = f'<defs>{"".join(defs)}</defs>' if defs else ""
+    if animate_start is not None:
+        return f'{defs_str}{"".join(backs)}', t
+    return f'{defs_str}{"".join(backs)}{"".join(outlines)}{"".join(fills)}{"".join(shadows)}{"".join(shines)}', t
 
 
-def build_font_specimen(with_bg: bool = True) -> str:
-    w, h = 980, 390
-    bg = (
-        '<defs><radialGradient id="sky" cx="50%" cy="40%" r="75%">'
-        '<stop offset="0%" stop-color="#271f47"/><stop offset="100%" stop-color="#171329"/>'
-        '</radialGradient></defs><rect width="980" height="390" fill="url(#sky)"/>'
-    ) if with_bg else ""
-    r1, _ = render_word("ABCDEFGHI", 48, w, scale=1.08, tracking=14, color_offset=0)
-    r2, _ = render_word("JKLMNOPQR", 150, w, scale=1.08, tracking=14, color_offset=2)
-    r3, _ = render_word("STUVWXYZ&!", 252, w, scale=1.08, tracking=12, color_offset=4)
-    sparkles = """
-      <g>
-        <path d="M58 64 L62 74 L72 78 L62 82 L58 92 L54 82 L44 78 L54 74 Z" fill="#ffb3c6"/>
-        <path d="M922 290 L926 298 L934 302 L926 306 L922 314 L918 306 L910 302 L918 298 Z" fill="#ffe184"/>
-        <circle cx="912" cy="70" r="5" fill="#9ad0ff"/>
-        <circle cx="66" cy="312" r="5" fill="#ffe184"/>
-      </g>
-    """
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{bg}{r1}{r2}{r3}{sparkles}</svg>'
+def build_font_specimen(with_bg: bool = False) -> str:
+    w, h = 980, 350
+    bg = '<rect width="980" height="350" fill="#171329"/>' if with_bg else ""
+    r1, _ = render_word("ABCDEFGHI", 40, w, scale=1.08, tracking=14, color_offset=0, uid="r1")
+    r2, _ = render_word("JKLMNOPQR", 136, w, scale=1.08, tracking=14, color_offset=2, uid="r2")
+    r3, _ = render_word("STUVWXYZ&!", 232, w, scale=1.08, tracking=12, color_offset=4, uid="r3")
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{bg}{r1}{r2}{r3}</svg>'
 
 
 def build_banner(animated: bool = True, with_bg: bool = True) -> str:
@@ -162,12 +155,11 @@ def build_banner(animated: bool = True, with_bg: bool = True) -> str:
         '<rect width="980" height="340" rx="28" fill="url(#glow2)"/>'
     ) if with_bg else ""
 
-    t1, next_t = render_word("HEMO CHAN", 36, w, scale=1.22, tracking=14,
-                             animate_start=(0.15 if animated else None), step_s=0.10, color_offset=0)
+    t1, next_t = render_word("HEMO CHAN", 34, w, scale=1.22, tracking=14,
+                             animate_start=(0.15 if animated else None), step_s=0.10, color_offset=0, uid="t1")
     t2, _ = render_word("AND FRIENDS", 118, w, scale=0.86, tracking=12,
-                        animate_start=(next_t + 0.12 if animated else None), step_s=0.08, color_offset=2)
+                        animate_start=(next_t + 0.12 if animated else None), step_s=0.08, color_offset=2, uid="t2")
 
-    # Mascot parade neatly tucked along the bottom of the banner
     placements = [
         ("plasmie", 88, 198, 0.54),
         ("ery", 216, 200, 0.55),
@@ -195,12 +187,12 @@ def build_banner(animated: bool = True, with_bg: bool = True) -> str:
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{bg}{sparkles}{backs}{arts}{t1}{t2}</svg>'
 
 
-# Write transparent font specimen (adapts to light & dark themes)
+# Write transparent font specimen
 spec_svg = os.path.join(FONT_DIR, "hemo-bubble-specimen.svg")
 spec_png = os.path.join(FONT_DIR, "hemo-bubble-specimen.png")
 with open(spec_svg, "w", encoding="utf-8") as f:
     f.write(build_font_specimen(with_bg=False))
-subprocess.run(["rsvg-convert", "-w", "980", "-h", "390", spec_svg, "-o", spec_png], check=True)
+subprocess.run(["rsvg-convert", "-w", "980", "-h", "350", spec_svg, "-o", spec_png], check=True)
 
 # Write animated typing banner SVG + crisp static PNG banner
 anim_svg = os.path.join(BANNER_DIR, "hemo-chan-and-friends-typing.svg")
@@ -212,4 +204,4 @@ with open(stat_svg, "w", encoding="utf-8") as f:
     f.write(build_banner(animated=False, with_bg=True))
 subprocess.run(["rsvg-convert", "-w", "980", "-h", "340", stat_svg, "-o", stat_png], check=True)
 
-print("Generated font specimen and banners successfully!")
+print("Generated v2 mascot-consistent font & banners!")
