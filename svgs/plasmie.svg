@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><g fill="#ffffff" stroke="#ffffff" stroke-width="22.0" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="120" cy="54" rx="20" ry="6.2" transform="rotate(-5 120 54)"/><ellipse cx="72" cy="154" rx="14" ry="9" transform="rotate(44 72 154)"/><ellipse cx="168" cy="154" rx="14" ry="9" transform="rotate(-44 168 154)"/><ellipse cx="100" cy="188" rx="12" ry="8.5"/><ellipse cx="140" cy="188" rx="12" ry="8.5"/><path d="M120 68 C142 86, 168 112, 168 144 C168 172, 148 186, 120 186 C92 186, 72 172, 72 144 C72 112, 98 86, 120 68 Z"/></g>
+          <ellipse cx="72" cy="154" rx="14" ry="9" transform="rotate(44 72 154)" fill="#ffeaab" stroke="#4a1f1c" stroke-width="6.0"/><ellipse cx="168" cy="154" rx="14" ry="9" transform="rotate(-44 168 154)" fill="#ffeaab" stroke="#4a1f1c" stroke-width="6.0"/>
+          <ellipse cx="100" cy="188" rx="12" ry="8.5" fill="#f2cd6b" stroke="#4a1f1c" stroke-width="6.0"/><ellipse cx="140" cy="188" rx="12" ry="8.5" fill="#f2cd6b" stroke="#4a1f1c" stroke-width="6.0"/>
+          
+      <defs><clipPath id="clip-s-plasmie"><path d="M120 68 C142 86, 168 112, 168 144 C168 172, 148 186, 120 186 C92 186, 72 172, 72 144 C72 112, 98 86, 120 68 Z"/></clipPath></defs>
+      <g fill="#ffeaab" stroke="none"><path d="M120 68 C142 86, 168 112, 168 144 C168 172, 148 186, 120 186 C92 186, 72 172, 72 144 C72 112, 98 86, 120 68 Z"/></g>
+      <g clip-path="url(#clip-s-plasmie)">
+        <g fill="#f2cd6b" stroke="none"><path d="M52 158 C88 178, 152 178, 188 156 L188 205 L52 205 Z"/></g>
+        
+        <g fill="none" stroke="#fff9e3" stroke-width="7" stroke-linecap="round"><path d="M106 96 C96 108, 90 120, 88 132"/></g>
+      </g>
+      <g fill="none" stroke="#4a1f1c" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="round"><path d="M120 68 C142 86, 168 112, 168 144 C168 172, 148 186, 120 186 C92 186, 72 172, 72 144 C72 112, 98 86, 120 68 Z"/></g>
+    
+          <!-- Delicate tilted golden halo sitting snugly above the crown -->
+          <g transform="rotate(-5 120 54)">
+            <ellipse cx="120" cy="54" rx="20" ry="6.2" fill="none" stroke="#4a1f1c" stroke-width="8.5"/>
+            <ellipse cx="120" cy="54" rx="20" ry="6.2" fill="none" stroke="#ffe175" stroke-width="4.5"/>
+            <path d="M105 50.8 A20 6.2 0 0 1 124 47.9" fill="none" stroke="#fff9d6" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          
+      <ellipse cx="92" cy="150" rx="10.5" ry="6" fill="#ffb599"/>
+      <ellipse cx="148" cy="150" rx="10.5" ry="6" fill="#ffb599"/>
+      <g stroke="#fff8f8" stroke-width="2.2" stroke-linecap="round">
+        <line x1="87.5" y1="152.2" x2="90" y2="147.6"/>
+        <line x1="92" y1="152.2" x2="94.5" y2="147.6"/>
+        <line x1="96.5" y1="152.2" x2="99" y2="147.6"/>
+        <line x1="143.5" y1="152.2" x2="146" y2="147.6"/>
+        <line x1="148" y1="152.2" x2="150.5" y2="147.6"/>
+        <line x1="152.5" y1="152.2" x2="155" y2="147.6"/>
+      </g>
+      <circle cx="103" cy="138" r="5.6" fill="#4a1f1c"/>
+      <circle cx="137" cy="138" r="5.6" fill="#4a1f1c"/>
+      <path d="M112.5 147 Q120 153.5 127.5 147" fill="none" stroke="#4a1f1c" stroke-width="4" stroke-linecap="round"/>
+    
+        </svg>
